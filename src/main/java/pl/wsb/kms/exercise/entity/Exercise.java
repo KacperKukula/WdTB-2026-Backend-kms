@@ -20,9 +20,9 @@ public class Exercise {
     @Column(name = "equipment_required", nullable = false, length = 60)
     private String equipmentRequired;
 
-    // TODO: Enum
-    @Column(name = "difficulty_level", nullable = false)
-    private Integer difficultyLevel;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "difficulty_level", nullable = false, length = 20)
+    private DifficultyLevel difficultyLevel;
 
     @Column(name = "active", nullable = false)
     private Boolean active;
@@ -30,7 +30,13 @@ public class Exercise {
     protected Exercise() {
     }
 
-    public Exercise(String name, MuscleGroup muscleGroup, String equipmentRequired, Integer difficultyLevel, Boolean active) {
+    public Exercise(
+            String name,
+            MuscleGroup muscleGroup,
+            String equipmentRequired,
+            DifficultyLevel difficultyLevel,
+            Boolean active
+    ) {
         this.name = name;
         this.muscleGroup = muscleGroup;
         this.equipmentRequired = equipmentRequired;
@@ -54,7 +60,7 @@ public class Exercise {
         return equipmentRequired;
     }
 
-    public Integer getDifficultyLevel() {
+    public DifficultyLevel getDifficultyLevel() {
         return difficultyLevel;
     }
 
