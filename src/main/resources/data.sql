@@ -20,10 +20,10 @@ insert into user_account (email, display_name, role, created_at) values
 
 -- ===== LAB 02 · exercise =====
 insert into exercise (name, muscle_group, equipment_required, difficulty_level, active) values
-    ('Wyciskanie sztangi lezac', 'CHEST',     'Sztanga i lawka', 3, true),
-    ('Przysiad ze sztanga',     'LEGS',      'Sztanga i stojak', 4, true),
-    ('Podciaganie na drazku',    'BACK',      'Drazek',          3, true),
-    ('Wznosy bokiem z hantlami', 'SHOULDERS', 'Hantle',          2, true);
+    ('Wyciskanie sztangi lezac', 'CHEST',     'Sztanga i lawka', 'INTERMEDIATE', true),
+    ('Przysiad ze sztanga',     'LEGS',      'Sztanga i stojak', 'ADVANCED', true),
+    ('Podciaganie na drazku',    'BACK',      'Drazek',          'INTERMEDIATE', true),
+    ('Wznosy bokiem z hantlami', 'SHOULDERS', 'Hantle',          'BEGINNER', true);
 
 -- ===== LAB 02 · trainee_profile =====
 -- user_account_id: konta podopiecznych z sekcji user_account (8 = Michal, 9 = Aleksandra, 10 = Piotr)

@@ -18,7 +18,7 @@ erDiagram
     exercise {
         Long id PK
         Boolean active
-        Integer difficulty_level
+        DifficultyLevel difficulty_level
         String equipment_required
         MuscleGroup muscle_group
         String name

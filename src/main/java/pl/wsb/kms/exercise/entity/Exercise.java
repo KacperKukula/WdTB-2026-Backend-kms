@@ -20,8 +20,8 @@ public class Exercise {
     @Column(name = "equipment_required", nullable = false, length = 60)
     private String equipmentRequired;
 
-    // TODO: Enum
-    @Column(name = "difficulty_level", nullable = false)
+    @Enumerated(EnumType.STRING)
+    @Column(name = "difficulty_level", nullable = false, length = 20)
     private DifficultyLevel difficultyLevel;
 
     @Column(name = "active", nullable = false)
