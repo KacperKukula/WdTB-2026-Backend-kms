@@ -2,7 +2,12 @@ package pl.wsb.kms.workout.application;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import pl.wsb.kms.workout.dto.PlanTemplatePopularityDTO;
+import pl.wsb.kms.workout.dto.WorkoutSessionResponseDTO;
+import pl.wsb.kms.workout.entity.WorkoutSession;
 import pl.wsb.kms.workout.repository.WorkoutSessionRepository;
+
+import java.util.List;
 
 @Service
 @Transactional(readOnly = true)
@@ -12,5 +17,21 @@ public class WorkoutSessionService {
 
     public WorkoutSessionService(WorkoutSessionRepository sessions) {
         this.sessions = sessions;
+    }
+
+    public WorkoutSessionResponseDTO byId(Long id) {
+        return WorkoutSessionResponseDTO.from(find(id));
+    }
+
+    public List<PlanTemplatePopularityDTO> planTemplatePopularity() {
+        return sessions.planTemplatePopularity()
+                .stream()
+                .map(PlanTemplatePopularityDTO::from)
+                .toList();
+    }
+
+    private WorkoutSession find(Long id) {
+        return sessions.findById(id)
+                .orElseThrow(() -> new WorkoutSessionNotFoundException(id));
     }
 }
