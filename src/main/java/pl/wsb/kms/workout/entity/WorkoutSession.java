@@ -77,6 +77,10 @@ public class WorkoutSession {
         return perceivedEffort;
     }
 
+    public void changePerceivedEffort(Integer perceivedEffort) {
+        this.perceivedEffort = perceivedEffort;
+    }
+
     public String getNotes() {
         return notes;
     }
