@@ -62,6 +62,10 @@
         P1 performed exercises for a muscle group from the heaviest weight (<code>WorkoutExerciseRepository</code>),
         P2 trainees with at least one session in a period (<code>TraineeProfileRepository</code>, JPQL with join),
         P3 most followed plan templates with session count and average duration (<code>WorkoutSessionRepository</code>, GROUP BY projection)</li>
+      <li><b>LAB 05:</b> REST API for workout sessions under <code>/api/workout-sessions</code> (<code>WorkoutSessionService</code>, <code>WorkoutSessionController</code>, DTO classes):
+        list and adding (POST), single session and the P3 report (<code>/report</code>),
+        search by trainee (<code>/search?traineeName=…</code>) and changing the perceived effort (PATCH <code>/{id}/perceived-effort</code>);
+        shared error handling in <code>ApiErrors</code> (<code>ProblemDetail</code>)</li>
     </ul>
     <p class="muted">Na kolejnych laboratoriach dopisujcie tu kolejne punkty.</p>
   </section>
